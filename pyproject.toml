@@ -28,9 +28,9 @@ dependencies = [
 Repository = "https://github.com/vedicreader/vpseasy"
 Documentation = "https://vedicreader.github.io/vpseasy/"
 
-[project.entry-points.nbdev]
-vpseasy = "vpseasy._modidx:d"
 
+[project.entry-points.fastship]
+vpseasy = "vpseasy._modidx:d"
 [project.optional-dependencies]
 aws = [
     "boto3>=1.40",
@@ -45,19 +45,27 @@ path = "vpseasy/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["vpseasy"]
 
-[tool.nbdev]
-tst_flags = "multipass"  # cells that need a local Multipass install; run with nbdev-test --flags multipass
-
 [tool.hatch.build.targets.sdist]
 include = [
     "/vpseasy",
     "/README.md",
     "/pyproject.toml",
 ]
+
+[tool.fastship]
+ship-path = "nbs"
+tst-flags = "multipass"  # cells that need a local Multipass install; run with nbdev-test --flags multipass
+math = "dollars"
+title = "vpseasy"
+site-url = "https://vedicreader.github.io/vpseasy"
+description = "create resources, deploy code in prod and dev. supports Hetzner, Lightsail and Multipass"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = [
     "boto3>=1.43.112",
     "koshas>=0.0.9",
-    "nbdev>=3.3.25",
+    "fastship>=0.1.56; python_version >= '3.11'",
     "notebook>=7.5.5",
 ]
